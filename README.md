@@ -84,12 +84,12 @@ CueMe App uses a **managed subprocess architecture**:
 │  ├─ Native Menus                        │
 │  ├─ Process Manager                     │
 │  │  └─ Spawns & Manages cue-console    │
-│  └─ Loads → http://localhost:3000      │
+│  └─ Loads → http://localhost:3442      │
 └─────────────────────────────────────────┘
               ↓ (spawns)
 ┌─────────────────────────────────────────┐
 │  cue-console Process (Node.js)          │
-│  ├─ Next.js Server (Port 3000)         │
+│  ├─ Next.js Server (Port 3442)         │
 │  ├─ SQLite Database Operations          │
 │  ├─ WebSocket Communication             │
 │  └─ HAP Protocol Implementation         │
@@ -105,7 +105,7 @@ CueMe App uses a **managed subprocess architecture**:
    - Gracefully terminates on app exit
 
 2. **Startup Sequence**
-   - App starts → Check port 3000
+   - App starts → Check port 3442
    - If not available → Start cue-console process
    - Wait for server ready (max 30 seconds)
    - Load UI in Electron window
@@ -150,7 +150,7 @@ The app uses the same SQLite database as `cue-console`:
 
 ### Console URL
 
-Default: `http://localhost:3000`
+Default: `http://localhost:3442`
 
 To change the console URL, modify the `CONSOLE_URL` constant in:
 - `src/main/index.js`
@@ -178,10 +178,10 @@ To change the console URL, modify the `CONSOLE_URL` constant in:
 
 If the app fails to start:
 
-1. **Check if port 3000 is already in use**:
+1. **Check if port 3442 is already in use**:
    ```bash
-   lsof -i :3000  # macOS/Linux
-   netstat -ano | findstr :3000  # Windows
+   lsof -i :3442  # macOS/Linux
+   netstat -ano | findstr :3442  # Windows
    ```
 
 2. **Check console logs**: Run the app from terminal to see error messages:

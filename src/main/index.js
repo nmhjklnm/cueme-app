@@ -11,8 +11,8 @@ let consoleProcess = null;
 const isDev = process.argv.includes('--dev');
 
 const CUE_DB_PATH = path.join(os.homedir(), '.cue', 'cue.db');
-const CONSOLE_URL = 'http://localhost:3000';
-const CONSOLE_PORT = 3000;
+const CONSOLE_URL = 'http://localhost:3442';
+const CONSOLE_PORT = 3442;
 const MAX_STARTUP_RETRIES = 30;
 const RETRY_INTERVAL = 1000;
 

@@ -1,4 +1,4 @@
-const CONSOLE_URL = 'http://localhost:3000';
+const CONSOLE_URL = 'http://localhost:3442';
 const RETRY_INTERVAL = 3000;
 const MAX_RETRIES = 10;
 
