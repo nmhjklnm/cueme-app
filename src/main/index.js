@@ -48,10 +48,10 @@ function startConsoleProcess() {
   return new Promise((resolve, reject) => {
     console.log('Starting cue-console process...');
     
-    const cueConsolePath = path.join(__dirname, '../../node_modules/.bin/cue-console');
-    const args = ['start', '--port', CONSOLE_PORT.toString()];
+    const cueConsoleEntry = path.join(__dirname, '../../node_modules/cue-console/bin/cue-console.js');
+    const args = [cueConsoleEntry, 'start', '--port', CONSOLE_PORT.toString()];
     
-    consoleProcess = spawn(cueConsolePath, args, {
+    consoleProcess = spawn(process.execPath, args, {
       stdio: ['ignore', 'pipe', 'pipe'],
       detached: false,
       env: { ...process.env, PORT: CONSOLE_PORT.toString() }
